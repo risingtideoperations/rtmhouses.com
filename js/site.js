@@ -33,12 +33,15 @@
 
   /* ---------- analytics (fire-and-forget, never blocks) ---------- */
   const sid = (() => { try { let s = sessionStorage.getItem('rt_sid'); if (!s) { s = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('rt_sid', s); } return s; } catch (e) { return 'na'; } })();
-  const utm = (() => { try { const p = new URLSearchParams(location.search); const o = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','ref'].forEach(k => { if (p.get(k)) o[k] = p.get(k).slice(0,100); }); return Object.keys(o).length ? o : null; } catch (e) { return null; } })();
-  RT.track = function (event, extra) {
+  // utm tags (or ?ref=) are remembered for the whole visit, so every page view and click carries them
+  const utm = (() => { try { const p = new URLSearchParams(location.search); const o = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','ref'].forEach(k => { if (p.get(k)) o[k] = p.get(k).slice(0,100); }); if (Object.keys(o).length) { sessionStorage.setItem('rt_utm', JSON.stringify(o)); return o; } const c = sessionStorage.getItem('rt_utm'); return c ? JSON.parse(c) : null; } catch (e) { return null; } })();
+  // first-touch source for the visit: utm_source > ref > outside referrer host > 'direct'
+  const source = (() => { try { let s = sessionStorage.getItem('rt_src'); if (s) return s; const ref = (document.referrer || ''); let host = ''; try { host = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {} if (/rtmhouses\.com$/.test(host)) host = ''; s = (utm && (utm.utm_source || utm.ref)) || host || 'direct'; s = String(s).toLowerCase().slice(0, 60); sessionStorage.setItem('rt_src', s); return s; } catch (e) { return null; } })();
+  RT.track = function (event, extra, meta) {
     try {
       const body = Object.assign({
         event, path: location.pathname + (location.search ? location.search.slice(0, 120) : ''),
-        referrer: (document.referrer || '').slice(0, 300) || null, utm, session_id: sid,
+        referrer: (document.referrer || '').slice(0, 300) || null, utm, source, meta: meta || null, session_id: sid,
         device: matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop', ua: navigator.userAgent.slice(0, 300)
       }, extra || {});
       const url = RT.SB_URL + '/rest/v1/site_events';
@@ -165,6 +168,7 @@
       '<div class="body">' +
         '<div class="rent">' + money(l.rent) + '<span>/mo</span>' + (l.drop ? ' <s class="was">' + money(l.drop.old) + '</s>' : '') + '</div>' +
         (l.special && l.special.endsFmt ? '<div class="deal">Apply by ' + esc(l.special.endsFmt) + '</div>' : '') +
+        ((l.special || l.offer || l.drop) && l.available ? '<div class="avail' + (/now/i.test(l.available) ? '' : ' soon') + '">' + (/now/i.test(l.available) ? 'Available now' : 'Coming ' + esc(l.available)) + '</div>' : '') +
         '<div class="facts">' + facts.join('') + '</div>' +
         '<a class="addr" href="' + RT.detailUrl(l) + '">' + esc(l.address) + '</a>' +
         '<div class="city">' + esc(l.city) + ', ' + esc(l.state) + ' ' + esc(l.zip) + '</div>' +

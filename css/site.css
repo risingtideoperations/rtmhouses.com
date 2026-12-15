@@ -304,3 +304,6 @@ details p{color:var(--grey);margin:0 0 1.1rem}
 .promo span{display:block;font-size:.88rem;color:var(--grey);line-height:1.45;margin-top:.25rem}
 .promo.drop{background:#E8F4EF;border-color:#C5E0D5}
 .promo.drop b{color:#17664A}
+
+.card .avail{font-size:.82rem;font-weight:600;color:var(--green)}
+.card .avail.soon{color:#8A4B10}
