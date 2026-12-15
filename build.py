@@ -127,7 +127,7 @@ pages["index.html"] = head("Rising Tide Homes", "Houses for rent in Birmingham, 
       </div>
       <ul class="plain">
         <li><b>See it today.</b> Self-guided showings seven days a week, including evenings — exact times are shown when you schedule. You get the lockbox code by text.</li>
-        <li><b>Know before you apply.</b> Every house page shows the income you need and what's due at move-in. No surprises after the $50 fee.</li>
+        <li><b>Know before you apply.</b> Every house page shows the income you need and what's due at move-in. No surprises after the $55 fee.</li>
         <li><b>Repairs by our own crew.</b> In-house technicians, requests tracked online, a 24/7 line for emergencies.</li>
         <li><b>A Birmingham office that picks up.</b> Call or text a person Monday through Friday. Our address is on every page.</li>
       </ul>
@@ -216,7 +216,7 @@ pages["homes.html"] = head("Available houses for rent", "Every Rising Tide house
       <div class="legend"><span><i class="pin now"></i>Available now</span><span><i class="pin soon"></i>Coming soon</span><button class="clear" id="map-toggle" type="button" aria-expanded="true">Hide map</button></div>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="small muted" style="margin-top:1.5rem">Rent shown is the monthly rent. A $50 application fee applies per adult applicant. The standard security deposit is one month's rent; applications with shortfalls may need more. Pets vary by house — see each listing. We do not currently have homes that accept Section 8 / Housing Choice Vouchers. <a href="apply.html">Full criteria</a>.</p>
+    <p class="small muted" style="margin-top:1.5rem">Rent shown is the monthly rent. A $55 application fee applies per adult applicant. The security deposit is one month's rent. Pets vary by house — see each listing. We do not currently have homes that accept Section 8 / Housing Choice Vouchers. <a href="apply.html">Full criteria</a>.</p>
   </div>
 </section>
 <script>
@@ -308,7 +308,7 @@ pages["home.html"] = head("House details", "House for rent from Rising Tide Home
         <div class="panel" style="margin-top:1rem;box-shadow:none">
           <h3 style="font-size:1.2rem;margin-bottom:.75rem">What it takes to rent this house</h3>
           <dl class="kv" id="h-qual"></dl>
-          <p class="fine">Standard security deposit is one month's rent; applications with shortfalls may need more. <a href="apply.html#criteria">Full criteria</a>.</p>
+          <p class="fine">Security deposit is one month's rent. <a href="apply.html#criteria">Full criteria</a>.</p>
         </div>
       </aside>
       <div class="d-text">
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   ['#h-apply', '#m-apply'].forEach(s => { const a = $(s); a.href = apply; a.dataset.listing = l.id; a.dataset.addr = l.address; });
   $('#h-map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.address + ', ' + l.city + ', ' + l.state + ' ' + l.zip);
   if (l.rent) {
-    const q = [['Take-home income', 'at least ' + RT.money(l.rent * 3) + ' / month (3× rent)'], ['Application fee', '$50 per adult, non-refundable'], ['Security deposit', RT.money(l.rent) + ' (one month of rent) standard; more if the application has shortfalls'], ['Due at move-in', l.special && l.special.amount ? 'first month (less the ' + RT.money(l.special.amount) + ' special) + security deposit' : 'first month + security deposit'], ['Credit', 'FICO under 600 is reviewed case by case'], ['Pets', 'with approval: $250 fee + $25/mo per pet']];
+    const q = [['Take-home income', 'at least ' + RT.money(l.rent * 3) + ' / month (3× rent)'], ['Application fee', '$55 per adult, non-refundable'], ['Security deposit', RT.money(l.rent) + ' (one month of rent)'], ['Due at move-in', l.special && l.special.amount ? 'first month (less the ' + RT.money(l.special.amount) + ' special) + security deposit' : 'first month + security deposit'], ['Credit', '625+ standard; 525–624 may qualify with $100/mo additional rent'], ['Pets', 'with approval: $250 fee + $25/mo per pet']];
     $('#h-qual').innerHTML = q.map(x => '<dt>' + RT.esc(x[0]) + '</dt><dd>' + RT.esc(x[1]) + '</dd>').join('');
   }
   $('#mcta').hidden = false; document.body.classList.add('has-mobile-cta');
@@ -397,15 +397,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 ''' + foot()
 
 # ---------------- apply / criteria ----------------
-pages["apply.html"] = head("How to apply", "How to rent a Rising Tide house: what you need, the $50 application fee, income and credit requirements, pets, deposits, and what disqualifies an application.", "apply.html") + '''
+pages["apply.html"] = head("How to apply", "How to rent a Rising Tide house: what you need, the application fee, income and credit requirements, pets, deposits, additional-rent approvals, and what disqualifies an application.", "apply.html") + '''
 <div class="page-head"><div class="wrap"><h1>How to apply</h1><p>Read this before you apply. It tells you exactly what we check, so you don't pay a fee for an application that can't be approved.</p></div></div>
 <section class="section-tight">
   <div class="wrap">
     <div class="quick">
-      <div><b>$50</b><span>application fee, per adult 19+. Non-refundable.</span></div>
+      <div><b>$55</b><span>application fee, per adult 19+. Non-refundable.</span></div>
       <div><b>3×</b><span>take-home monthly income vs. rent (or equivalent assets)</span></div>
-      <div><b>600</b><span>FICO. Applicants with a score under 600 are reviewed on a case-by-case basis.</span></div>
-      <div><b>Deposit</b><span>One month's rent standard. Applications with shortfalls may need an additional deposit.</span></div>
+      <div><b>625</b><span>credit score for standard approval. 525&ndash;624 may qualify with additional rent.</span></div>
+      <div><b>Deposit</b><span>One month's rent.</span></div>
     </div>
     <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem">
       <a class="btn btn-primary" href="homes.html">Pick a house to apply for</a>
@@ -423,7 +423,8 @@ pages["apply.html"] = head("How to apply", "How to rent a Rising Tide house: wha
       </ul>
 
       <h2 id="criteria">Qualification criteria</h2>
-      <p>"Applicant" means anyone who will sign the lease. "Occupant" means anyone else who will live in the home. Each adult applicant pays the $50 application fee; applications aren't processed until every fee is paid and a copy of each applicant's ID is on file. Fees are used to cover screening costs and are not refunded. A house stays available until we accept a security deposit and both sides sign a lease.</p>
+      <div class="callout"><strong>These criteria apply to applications submitted on or after January 1, 2027.</strong> Applications submitted before then are reviewed under our prior criteria.</div>
+      <p>"Applicant" means anyone who will sign the lease. "Occupant" means anyone else who will live in the home. Each adult applicant pays the $55 application fee; applications aren't processed until every fee is paid and a copy of each applicant's ID is on file. Fees are used to cover screening costs and are not refunded. A house stays available until we accept a security deposit and both sides sign a lease. We apply these criteria the same way to every applicant.</p>
 
       <h3>Who can apply</h3>
       <ul>
@@ -432,22 +433,43 @@ pages["apply.html"] = head("How to apply", "How to rent a Rising Tide house: wha
       </ul>
 
       <h3>Income</h3>
-      <p>Net (take-home) monthly income must be at least three times the monthly rent, or you must hold liquid assets equal to at least three times the total value of the lease. We verify it with the documents above. Cash income doesn't count. Housing allowances, government-backed disability, Social Security, and retirement income count. Child support and alimony count if the order is current and you can show six months of consistent payments. If your credit is thin or you have no rental history, time on the job helps.</p>
+      <p>Net (take-home) monthly income must be at least three times the monthly rent, or you must hold liquid assets equal to at least three times the total value of the lease. We verify it with the documents above. Cash income doesn't count. Housing allowances, government-backed disability, Social Security, and retirement income count. Child support and alimony count if the order is current and you can show six months of consistent payments. Income of at least 2.5 times the rent (counting the additional rent) may qualify under <a href="#additional-rent">additional-rent approval</a>. Under 2.5 times the rent is a denial.</p>
 
       <h3>Credit</h3>
-      <p>We pull a credit report, landlord-tenant court records, and a criminal background check on every adult applicant. Applicants with a FICO score under 600 are reviewed on a case-by-case basis. Bankruptcy: a Chapter 13 is acceptable if you have been in repayment for 12 months and the payment shows on your pay stubs. Any other bankruptcy, such as Chapter 7, must be discharged.</p>
+      <p>We pull a credit report, landlord-tenant court records, and a criminal background check on every adult applicant. When more than one person applies, we use the average credit score of all applicants. A score of 625 or higher meets our standard. A score of 525 to 624, or no credit file at all, may qualify under <a href="#additional-rent">additional-rent approval</a>. A score under 525 is a denial. An open bankruptcy is a denial. A discharged bankruptcy may qualify under additional-rent approval.</p>
 
       <h3>Rental history</h3>
-      <p>An eviction in the past year is a denial. Any outstanding (unpaid) judgment for a rental account is a denial. Homeowners: we look for no more than three late mortgage payments per year. No rental history at all isn't held against you.</p>
+      <ul>
+        <li>An eviction judgment in the past 12 months is a denial.</li>
+        <li>Two or more eviction judgments in the past three years is a denial.</li>
+        <li>One eviction judgment 12 to 36 months ago may qualify under additional-rent approval, as long as nothing is owed to that landlord.</li>
+        <li>Money owed to a prior landlord (including any unpaid rental judgment) is a denial until it's paid in full. If it's paid in full before the lease is signed, the application may qualify under additional-rent approval.</li>
+        <li>No rental history may qualify under additional-rent approval.</li>
+        <li>Eviction cases that were dismissed or sealed, or that ended in your favor, aren't counted.</li>
+        <li>Homeowners: we look for no more than three late mortgage payments per year.</li>
+      </ul>
+      <p>If an eviction or other part of your history resulted from domestic violence, dating violence, sexual assault, or stalking, tell us and we'll review it individually.</p>
 
-      <h3>Co-signers</h3>
-      <p>A co-signer or guarantor can cover a shortfall in income, credit, or rental history, but not a criminal record. Co-signers file their own application, pay the fee, and must show monthly income of at least five times the rent. Accepted at our discretion.</p>
+      <h3 id="additional-rent">Additional-rent approval</h3>
+      <p>If your application misses exactly <strong>one</strong> of the standards below, and meets every other criterion, we will approve it with <strong>$100 a month in additional rent</strong>. This is offered to every applicant who qualifies for it; you can accept it or decline it.</p>
+      <ul>
+        <li>Credit score 525&ndash;624, or no credit file</li>
+        <li>One eviction judgment 12&ndash;36 months ago, with nothing owed to that landlord</li>
+        <li>Take-home income between 2.5 and 3 times the rent, counting the additional rent</li>
+        <li>No rental history</li>
+        <li>A discharged bankruptcy</li>
+        <li>A prior-landlord balance paid in full before the lease is signed</li>
+      </ul>
+      <p>An application that misses two or more of these standards is denied. The additional rent is part of your monthly rent and is shown on its own line in a signed lease addendum. It comes off after 24 consecutive on-time rent payments; a late payment restarts the count. Late fees are figured on base rent only, not the additional rent. A guarantor doesn't replace the additional rent. When information in a screening report affects your application, you'll get a written notice naming the screening company and explaining your right to a free copy of the report and to dispute anything inaccurate.</p>
+
+      <h3>Co-signers and guarantors</h3>
+      <p>A guarantor must file their own application, pay the fee, show monthly income of at least four times the rent, and have a credit score of 650 or higher. A guarantor doesn't cover a criminal record or a denial, and doesn't replace additional rent.</p>
 
       <h3>Criminal history</h3>
-      <p>Every applicant and every occupant 18 or older is screened. We may decline any application based on criminal history. These are automatic denials: a felony (or equivalent) involving property damage, violence, or a sexual offense; any offense requiring sex-offender registration; a felony for manufacturing or distributing controlled substances within the past seven years.</p>
+      <p>Every applicant and every occupant 18 or older is screened. These are denials: a felony conviction in the past seven years involving violence, property damage (including arson and burglary), or manufacturing or distributing controlled substances; a misdemeanor conviction in the past three years involving violence or property damage; any offense requiring sex-offender registration, at any time. Arrests and pending charges without a conviction aren't considered. If you'd like us to consider information about your record, such as rehabilitation or the circumstances of the offense, include it with your application. Criminal history can't be offset with additional rent or a guarantor.</p>
 
       <h3>Security deposit</h3>
-      <p>Due when the lease is signed. The standard security deposit is one month's rent. If your application has shortfalls (for example in credit, income, or rental history), we may ask for an additional deposit. It's refundable at move-out less damage and any unpaid balance, and can't be applied to rent.</p>
+      <p>Due when the lease is signed. The security deposit is one month's rent. It's refundable at move-out less damage and any unpaid balance, and can't be applied to rent.</p>
 
       <h3 id="pets">Pets</h3>
       <p>Pets need written approval before they move in (and before you get one later). Up to four pets per home. Each approved pet carries a non-refundable $250 pet fee and $25 a month in pet rent. An unapproved pet found in the home is a $250 fee, and pet rent is added through the end of the lease. Verified assistance animals are always allowed with no fee. We may decline any animal we consider unsuitable for the home, and no chained animals. Weight and breed limits are in the lease pet addendum; these breeds and their mixes may be declined: Akita, American Bulldog, Pit Bull / American Pit Bull Terrier, Bull Mastiff, Chow, Doberman, German Shepherd, Great Dane, Husky, Rottweiler, wolf hybrids, and similar.</p>
@@ -455,8 +477,13 @@ pages["apply.html"] = head("How to apply", "How to rent a Rising Tide house: wha
       <h3>Housing vouchers</h3>
       <p>We do not currently have homes that accept Section 8 / Housing Choice Vouchers.</p>
 
+      <h3>Accommodations</h3>
+      <p>If you have a disability and need a reasonable accommodation in how we apply these criteria, contact the office and we'll review your request.</p>
+
       <h3>Honesty</h3>
       <p>Anything false on an application is an automatic denial, forfeits any fees and deposits paid, and you can't reapply.</p>
+
+      <p class="small muted">Rising Tide is an Equal Housing Opportunity provider.</p>
 
       <div class="callout warn"><strong>We no longer accept Rhino deposit insurance.</strong> If you have an existing Rhino policy from a prior Rising Tide lease, see the <a href="residents.html#faq">resident FAQ</a>.</div>
     </div>
