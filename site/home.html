@@ -95,7 +95,7 @@
 </section>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
-  const id = window.RT_ID || new URLSearchParams(location.search).get('id');
+  const id = new URLSearchParams(location.search).get('id');
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   let list = [], map = {};
   try { [list, map] = await Promise.all([RT.listings(), RT.unitMap()]); } catch (e) {}
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   ['#h-apply', '#m-apply'].forEach(s => { const a = $(s); a.href = apply; a.dataset.listing = l.id; a.dataset.addr = l.address; });
   $('#h-map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.address + ', ' + l.city + ', ' + l.state + ' ' + l.zip);
   if (l.rent) {
-    const q = [['Take-home income', 'at least ' + RT.money(l.rent * 3) + ' / month (3× rent)'], ['Application fee', '$55 per adult, non-refundable'], ['Security deposit', RT.money(l.rent) + ' (one month of rent)'], ['Due at move-in', l.special && l.special.amount ? 'first month (less the ' + RT.money(l.special.amount) + ' special) + security deposit' : 'first month + security deposit'], ['Credit', '625+ standard; 525–624 may qualify with $100/mo additional rent'], ['Pets', 'with approval: $250 fee + $25/mo per pet']];
+    const q = [['Take-home income', 'at least ' + RT.money(l.rent * 2.5) + ' / month (2.5× rent)'], ['Application fee', '$55 per adult, non-refundable'], ['Security deposit', RT.money(l.rent) + ' (one month of rent)'], ['Due at move-in', l.special && l.special.amount ? 'first month (less the ' + RT.money(l.special.amount) + ' special) + security deposit' : 'first month + security deposit'], ['Credit', '600+ standard; 560–599 approved with $100/mo additional rent'], ['Pets', 'with approval: $250 fee + $25/mo per pet']];
     $('#h-qual').innerHTML = q.map(x => '<dt>' + RT.esc(x[0]) + '</dt><dd>' + RT.esc(x[1]) + '</dd>').join('');
   }
   $('#mcta').hidden = false; document.body.classList.add('has-mobile-cta');

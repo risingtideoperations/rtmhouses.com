@@ -121,12 +121,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     else grid.innerHTML = items.map(l => RT.card(l, umap)).join('');
     drawMap(items);
     res.textContent = items.length + ' of ' + all.length + (qtext ? ' · “' + qtext + '”' : '');
-    // log every search with what was asked for and how many houses came back (0 = demand we can't meet)
-    if (active && window.RT && RT.track) RT.track(items.length ? 'search' : 'search_empty', null, { city: f.city || null, beds: f.beds ? Number(f.beds) : null, max_rent: f.max ? Number(f.max) : null, q: f.q || null, sort: sel.sort.value, results: items.length, total: all.length });
     const p = new URLSearchParams(); ['city','beds','max'].forEach(k => { if (f[k]) p.set(k, f[k]); }); if (qtext) p.set('q', qtext);
     history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
   }
-  Object.values(sel).forEach(s => s.addEventListener('change', () => run()));
+  Object.values(sel).forEach(s => s.addEventListener('change', () => { RT.track('search'); run(); }));
   clear.addEventListener('click', () => { sel.city.value=''; sel.beds.value=''; sel.max.value=''; history.replaceState(null,'',location.pathname); location.reload(); });
   run();
 });
@@ -147,7 +145,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     </div>
     <div class="legal">
       <img src="assets/eho.png" alt="Equal Housing Opportunity">
-      <span>Equal Housing Opportunity. &copy; <span id="yr"></span> Rising Tide Management, LLC. All rights reserved. <a href="privacy.html" style="color:inherit">Privacy</a></span>
+      <span>Equal Housing Opportunity. &copy; <span id="yr"></span> Rising Tide Management, LLC. All rights reserved.</span>
     </div>
   </div>
 </footer>
